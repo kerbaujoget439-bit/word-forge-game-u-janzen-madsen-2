@@ -10,7 +10,8 @@ An original browser word game for the [make.fun "Build a Word Game People Want t
 word-part tiles — prefixes, roots and endings like SUN, FLOWER, STAR, FISH. Weld
 2–3 parts together to forge the one real compound word that matches the clue.
 A part that fits glows green on the bench; a part that does not fit shakes, and the
-forge tells you *which* part is wrong and why. 10 rounds, 3 sparks — a wrong weld
+forge tells you *which* part is wrong and why. 10 rounds, 3 sparks — a wrong pick
+costs 10 points, so guessing tile by tile never beats reading the clue; a wrong weld
 costs a spark, and when the sparks run out the forge goes cold. Faster forging and
 longer streaks pay more points.
 

@@ -28,11 +28,12 @@
       <b>SUN</b>, <b>FLOWER</b>, <b>STAR</b>, <b>FISH</b>. Weld <strong>2–3 parts</strong>
       together to forge the one real compound word that matches the clue.</p>
       <p><strong>Rules:</strong> 10 rounds per game. A correct weld scores points — faster
-      forging and longer streaks pay more. A wrong weld costs one <b>spark</b>; lose all
+      forging and longer streaks pay more. A wrong pick costs <b>10 points</b>, so guessing
+      tile by tile never beats reading the clue. A wrong weld costs one <b>spark</b>; lose all
       3 sparks and the forge goes cold.</p>
       <p><strong>Feedback on every move:</strong> a part that fits glows green in the weld
       bench; a part that does not fit shakes, and the forge tells you <em>which</em> part is
-      wrong and why.</p>
+      wrong and why, with a hint about the word you are forging.</p>
       <h3>CONTROLS</h3>
       <ul>
         <li><b>Click a tile</b> or press <b>1–6</b> — pick up a word-part</li>
@@ -40,8 +41,11 @@
         <li><b>Backspace</b> — unweld the last part</li>
         <li><b>N</b> — new game &nbsp;·&nbsp; <b>H</b> — how to play</li>
       </ul>
-      <p class="example">Example: clue <i>“A tall yellow bloom that turns to face the sun.”</i>
-      → weld <b>SUN</b> + <b>FLOWER</b> = <b>SUNFLOWER</b> 🌻</p>
+      <div class="example">
+        <div class="example-label">ONE ROUND, UP CLOSE</div>
+        <div class="example-clue">Clue: <i>“A tall yellow bloom that turns to face the sun.”</i></div>
+        <div class="example-weld"><span class="mini-tile">SUN</span><span class="mini-plus">+</span><span class="mini-tile">FLOWER</span><span class="mini-arrow">→</span><span class="mini-forged">🔥 SUNFLOWER</span><span class="mini-points">+146 pts</span></div>
+      </div>
     </div>
     <button id="btn-start" class="big-btn">START FORGING ▶</button>
     <p class="foot">An original word game — every word, clue and tile drawn by hand for this game.</p>

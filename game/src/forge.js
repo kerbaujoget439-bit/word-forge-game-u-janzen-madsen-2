@@ -8,6 +8,8 @@ export const RACK_SIZE = 6;
 export const BASE_POINTS = 100;
 export const SPEED_BONUS_MAX = 50;
 export const STREAK_STEP = 10;
+/** Points a wrong pick costs: guessing tiles one by one must never beat reading the clue. */
+export const WRONG_PICK_COST = 10;
 
 /** A small seeded random generator (mulberry32) so ?seed=N replays the same game. */
 export function createRandom(seed) {
@@ -90,7 +92,10 @@ export function pickPart(game, rackIndex) {
   if (tile.part !== needed) {
     tile.wrong = true;
     game.wrongPart = tile.part;
-    game.feedback = `✗ ${tile.part} does not belong in this word. ${round.target.hint}`;
+    // A wrong pick costs points, so guessing tiles one by one cannot beat
+    // thinking: the clue still has to be read. The score never drops below 0.
+    game.score = Math.max(0, game.score - WRONG_PICK_COST);
+    game.feedback = `✗ ${tile.part} does not belong in this word. Hint: ${round.target.hint} (−${WRONG_PICK_COST} pts)`;
     game.feedbackKind = 'bad';
     return 'wrong-part';
   }
@@ -138,7 +143,7 @@ export function weld(game) {
   if (welded !== round.target.word) {
     const badIndex = round.picked.findIndex((part, i) => part !== round.target.parts[i]);
     const badPart = badIndex === -1 ? round.picked[round.picked.length - 1] : round.picked[badIndex];
-    loseSpark(game, `✗ ${badPart} does not fit here — ${welded} is not a word. ${round.target.hint}`);
+    loseSpark(game, `✗ ${badPart} does not fit here — ${welded} is not a word. Hint: ${round.target.hint}`);
     return 'wrong-weld';
   }
   const seconds = Math.max(1, Math.round((Date.now() - round.startedAt) / 1000));

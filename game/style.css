@@ -25,17 +25,35 @@ body {
 
 /* ---- screens ---- */
 .screen { text-align: center; }
-h1 { font-size: 44px; margin: 18px 0 4px; color: #ffb62e; letter-spacing: 3px; text-shadow: 0 3px 0 #000, 0 0 24px rgba(255, 182, 46, .35); }
-.tagline { font-style: italic; font-size: 19px; color: #ffd98a; margin: 0 0 16px; }
+h1 { font-size: 44px; margin: 10px 0 2px; color: #ffb62e; letter-spacing: 3px; text-shadow: 0 3px 0 #000, 0 0 24px rgba(255, 182, 46, .35); }
+.tagline { font-style: italic; font-size: 19px; color: #ffd98a; margin: 0 0 10px; }
 .howto {
   text-align: left; background: #2a1a0d; border: 2px solid #b5762a; border-radius: 14px;
-  padding: 16px 22px; margin: 0 auto 18px; max-width: 720px; line-height: 1.5; font-size: 16px;
+  padding: 12px 22px; margin: 0 auto 14px; max-width: 720px; line-height: 1.5; font-size: 16px;
 }
-.howto h2, .howto h3 { color: #ffb62e; margin: 10px 0 6px; letter-spacing: 2px; }
-.howto p { margin: 8px 0; }
-.howto ul { margin: 6px 0; padding-left: 22px; }
+.howto h2, .howto h3 { color: #ffb62e; margin: 6px 0 4px; letter-spacing: 2px; }
+.howto p { margin: 6px 0; }
+.howto ul { margin: 4px 0; padding-left: 22px; }
 .howto li { margin: 4px 0; }
 .example { background: #3a2413; border-left: 4px solid #ffb62e; padding: 8px 12px; border-radius: 0 8px 8px 0; }
+.example-label { font-size: 12px; letter-spacing: 2px; color: #c9a86a; font-weight: bold; margin-bottom: 3px; }
+.example-clue { font-size: 15px; margin-bottom: 6px; }
+.example-weld { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.mini-tile {
+  font-size: 18px; font-weight: bold; letter-spacing: 1px; color: #fff3d0;
+  background: linear-gradient(180deg, #6b4423, #4a2c14); border: 2px solid #b5762a;
+  border-radius: 8px; padding: 5px 10px; box-shadow: 0 2px 0 #140c05;
+}
+.mini-plus, .mini-arrow { font-size: 20px; font-weight: bold; color: #ffb62e; }
+.mini-forged {
+  font-size: 18px; font-weight: bold; letter-spacing: 1px; color: #1a120b;
+  background: linear-gradient(180deg, #b8f5a0, #5ecf4d); border: 2px solid #2e7d1e;
+  border-radius: 8px; padding: 5px 10px; box-shadow: 0 2px 0 #140c05;
+}
+.mini-points {
+  font-size: 15px; font-weight: bold; color: #1a120b; background: linear-gradient(180deg, #ffd94d, #ff9d2e);
+  border: 2px solid #7a4d1c; border-radius: 8px; padding: 5px 10px;
+}
 .foot { font-size: 13px; color: #c9a86a; font-style: italic; }
 .big-btn {
   font-family: inherit; font-size: 22px; font-weight: bold; letter-spacing: 1px;
@@ -53,17 +71,18 @@ h1 { font-size: 44px; margin: 18px 0 4px; color: #ffb62e; letter-spacing: 3px; t
 .btn:disabled { opacity: .45; cursor: default; }
 
 /* ---- clue + bench ---- */
+#screen-play { min-height: calc(100vh - 118px); display: flex; flex-direction: column; justify-content: space-evenly; }
 #clue-box {
   background: #2a1a0d; border: 2px solid #b5762a; border-radius: 14px;
-  padding: 14px 18px; margin: 16px auto 12px; max-width: 720px;
+  padding: 16px 18px; margin: 8px auto; max-width: 720px; width: 100%;
 }
 .clue-label { font-size: 13px; letter-spacing: 2px; color: #c9a86a; }
-#clue-text { font-size: 24px; font-style: italic; margin: 6px 0 4px; color: #fff3d0; }
+#clue-text { font-size: 26px; font-style: italic; margin: 6px 0 4px; color: #fff3d0; }
 #parts-hint { font-size: 14px; color: #ffd98a; }
 #bench {
-  min-height: 86px; display: flex; justify-content: center; align-items: center; gap: 10px;
+  min-height: 100px; display: flex; justify-content: center; align-items: center; gap: 10px;
   background: #140c05; border: 2px dashed #7a4d1c; border-radius: 14px;
-  padding: 12px; margin: 0 auto 10px; max-width: 720px;
+  padding: 12px; margin: 0 auto; max-width: 720px; width: 100%;
 }
 .bench-empty { color: #8a6a3a; font-style: italic; font-size: 16px; }
 .bench-slot {
@@ -73,24 +92,24 @@ h1 { font-size: 44px; margin: 18px 0 4px; color: #ffb62e; letter-spacing: 3px; t
 }
 .bench-slot.fits { background: linear-gradient(180deg, #b8f5a0, #5ecf4d); border-color: #2e7d1e; }
 .bench-plus { font-size: 28px; color: #ffb62e; font-weight: bold; }
-#word-shape { display: flex; justify-content: center; gap: 14px; margin: 2px 0 8px; }
+#word-shape { display: flex; justify-content: center; gap: 14px; margin: 2px 0; }
 .shape-block {
   font-size: 20px; font-weight: bold; letter-spacing: 6px; color: #8a6a3a;
   border-bottom: 3px solid #7a4d1c; padding: 2px 8px; min-width: 60px; text-align: center;
 }
 .shape-block.filled { color: #8df07a; border-bottom-color: #8df07a; }
 #play-hint { margin-top: 14px; font-size: 13px; color: #c9a86a; font-style: italic; }
-#feedback { min-height: 30px; font-size: 18px; margin: 2px 0 8px; }
+#feedback { min-height: 30px; font-size: 19px; margin: 2px 0; }
 #feedback.good { color: #8df07a; font-weight: bold; }
 #feedback.bad { color: #ff9a8a; font-weight: bold; }
 #feedback.info { color: #ffd98a; }
 
 /* ---- rack of word-part tiles ---- */
-#rack { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 6px auto 14px; max-width: 720px; }
+#rack { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 6px auto; max-width: 780px; }
 .tile {
-  font-family: inherit; min-width: 96px; font-size: 22px; font-weight: bold; letter-spacing: 1px;
+  font-family: inherit; min-width: 104px; font-size: 24px; font-weight: bold; letter-spacing: 1px;
   color: #fff3d0; background: linear-gradient(180deg, #6b4423, #4a2c14);
-  border: 3px solid #b5762a; border-radius: 12px; padding: 16px 10px 12px; cursor: pointer;
+  border: 3px solid #b5762a; border-radius: 12px; padding: 18px 10px 14px; cursor: pointer;
   box-shadow: 0 4px 0 #140c05; position: relative;
 }
 .tile:hover { filter: brightness(1.2); transform: translateY(-2px); }
@@ -119,6 +138,7 @@ h1 { font-size: 44px; margin: 18px 0 4px; color: #ffb62e; letter-spacing: 3px; t
 #forged-list b { color: #8df07a; }
 
 /* ---- end screen ---- */
+#screen-end { min-height: calc(100vh - 118px); display: flex; flex-direction: column; justify-content: center; align-items: center; }
 #end-score { font-size: 30px; font-weight: bold; color: #fff3d0; margin: 10px 0; }
 #end-stats { font-size: 18px; color: #ffd98a; line-height: 1.8; margin-bottom: 12px; }
 #end-words {
