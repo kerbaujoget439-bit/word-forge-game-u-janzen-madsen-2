@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORD FORGE — weld word-parts into real words</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-title">⚒ WORD FORGE</div>
+    <div class="hud-stats">
+      <span class="hud-item" id="hud-score">SCORE 0</span>
+      <span class="hud-item" id="hud-round">ROUND 1/10</span>
+      <span class="hud-item" id="hud-streak">STREAK 0</span>
+      <span class="hud-item" id="hud-sparks" title="Sparks — lose one on a wrong weld">SPARKS ✦✦✦</span>
+    </div>
+  </header>
+
+  <main id="screen-start" class="screen">
+    <h1>⚒ WORD FORGE</h1>
+    <p class="tagline">Weld word-parts into real words.</p>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <p><strong>The twist:</strong> words here are broken into parts. Every round gives you a
+      <strong>clue</strong> and a rack of word-part tiles — prefixes, roots and endings like
+      <b>SUN</b>, <b>FLOWER</b>, <b>STAR</b>, <b>FISH</b>. Weld <strong>2–3 parts</strong>
+      together to forge the one real compound word that matches the clue.</p>
+      <p><strong>Rules:</strong> 10 rounds per game. A correct weld scores points — faster
+      forging and longer streaks pay more. A wrong weld costs one <b>spark</b>; lose all
+      3 sparks and the forge goes cold.</p>
+      <p><strong>Feedback on every move:</strong> a part that fits glows green in the weld
+      bench; a part that does not fit shakes, and the forge tells you <em>which</em> part is
+      wrong and why.</p>
+      <h3>CONTROLS</h3>
+      <ul>
+        <li><b>Click a tile</b> or press <b>1–6</b> — pick up a word-part</li>
+        <li><b>Enter</b> — weld the parts in the bench</li>
+        <li><b>Backspace</b> — unweld the last part</li>
+        <li><b>N</b> — new game &nbsp;·&nbsp; <b>H</b> — how to play</li>
+      </ul>
+      <p class="example">Example: clue <i>“A tall yellow bloom that turns to face the sun.”</i>
+      → weld <b>SUN</b> + <b>FLOWER</b> = <b>SUNFLOWER</b> 🌻</p>
+    </div>
+    <button id="btn-start" class="big-btn">START FORGING ▶</button>
+    <p class="foot">An original word game — every word, clue and tile drawn by hand for this game.</p>
+  </main>
+
+  <main id="screen-play" class="screen hidden">
+    <div id="clue-box">
+      <div class="clue-label">CLUE — forge the word that means…</div>
+      <div id="clue-text"></div>
+      <div id="parts-hint"></div>
+    </div>
+    <div id="bench" aria-label="weld bench"></div>
+    <div id="word-shape" aria-label="word shape"></div>
+    <div id="feedback" role="status"></div>
+    <div id="rack" aria-label="word-part tiles"></div>
+    <div id="play-controls">
+      <button id="btn-weld" class="btn">🔥 WELD (Enter)</button>
+      <button id="btn-unweld" class="btn">↩ UNWELD (Bksp)</button>
+      <button id="btn-how" class="btn">? HOW TO PLAY (H)</button>
+    </div>
+    <div id="forged-list"></div>
+    <div id="play-hint">Keys: 1–6 pick a tile · Enter welds · Backspace unwelds · N new game · H how to play</div>
+  </main>
+
+  <main id="screen-end" class="screen hidden">
+    <h1 id="end-title">FORGE COMPLETE!</h1>
+    <div id="end-score"></div>
+    <div id="end-stats"></div>
+    <div id="end-words"></div>
+    <button id="btn-again" class="big-btn">PLAY AGAIN (N) ▶</button>
+  </main>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

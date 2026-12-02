@@ -90,13 +90,12 @@ export function pickPart(game, rackIndex) {
   if (tile.part !== needed) {
     tile.wrong = true;
     game.wrongPart = tile.part;
-    const where = round.target.parts.indexOf(tile.part);
-    game.feedback = where === -1
-      ? `✗ ${tile.part} does not belong in this word. ${round.target.hint}`
-      : `✗ ${tile.part} comes later — the word starts with something else. ${round.target.hint}`;
+    game.feedback = `✗ ${tile.part} does not belong in this word. ${round.target.hint}`;
     game.feedbackKind = 'bad';
     return 'wrong-part';
   }
+  // A part that fits clears every earlier wrong mark: the rack is calm again.
+  for (const other of round.rack) other.wrong = false;
   tile.used = true;
   round.picked.push(tile.part);
   game.wrongPart = null;

@@ -75,20 +75,33 @@ export function createRenderer(callbacks) {
     });
   }
 
+  function renderWordShape(game) {
+    // The word taking shape: each part a block of blanks as long as the part,
+    // filled in green the moment the part is welded onto the bench.
+    const round = currentRound(game);
+    const shape = $('word-shape');
+    shape.innerHTML = '';
+    round.target.parts.forEach((part, index) => {
+      const block = document.createElement('span');
+      const picked = index < round.picked.length;
+      block.className = 'shape-block' + (picked ? ' filled' : '');
+      block.textContent = picked ? part : '·'.repeat(part.length);
+      shape.appendChild(block);
+    });
+  }
+
   function renderRack(game) {
     const round = currentRound(game);
     els.rack.innerHTML = '';
     round.rack.forEach((tile, index) => {
       const button = document.createElement('button');
-      button.className = 'tile' + (tile.used ? ' used' : '') + (tile.wrong ? ' shake' : '');
+      // A wrong tile keeps its red mark until a fitting part is picked: the
+      // feedback stays visible in a still frame, not just during the shake.
+      button.className = 'tile' + (tile.used ? ' used' : '') + (tile.wrong ? ' wrong shake' : '');
       button.disabled = tile.used || game.over;
       button.innerHTML = `<span class="key">${index + 1}</span>${tile.part}`;
       button.addEventListener('click', () => callbacks.onTile(index));
       els.rack.appendChild(button);
-      if (tile.wrong) {
-        // The shake is a one-shot animation: clear the flag so the next render is calm.
-        setTimeout(() => { tile.wrong = false; }, 500);
-      }
     });
   }
 
@@ -113,6 +126,7 @@ export function createRenderer(callbacks) {
     els.partsHint.textContent = `Weld ${round.target.parts.length} parts · ${round.target.word.length} letters · round ${game.roundIndex + 1} of ${ROUNDS_PER_GAME}`;
     renderHud(game);
     renderBench(game);
+    renderWordShape(game);
     renderRack(game);
     renderFeedback(game);
     renderForged(game);

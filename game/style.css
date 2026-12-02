@@ -73,6 +73,13 @@ h1 { font-size: 44px; margin: 18px 0 4px; color: #ffb62e; letter-spacing: 3px; t
 }
 .bench-slot.fits { background: linear-gradient(180deg, #b8f5a0, #5ecf4d); border-color: #2e7d1e; }
 .bench-plus { font-size: 28px; color: #ffb62e; font-weight: bold; }
+#word-shape { display: flex; justify-content: center; gap: 14px; margin: 2px 0 8px; }
+.shape-block {
+  font-size: 20px; font-weight: bold; letter-spacing: 6px; color: #8a6a3a;
+  border-bottom: 3px solid #7a4d1c; padding: 2px 8px; min-width: 60px; text-align: center;
+}
+.shape-block.filled { color: #8df07a; border-bottom-color: #8df07a; }
+#play-hint { margin-top: 14px; font-size: 13px; color: #c9a86a; font-style: italic; }
 #feedback { min-height: 30px; font-size: 18px; margin: 2px 0 8px; }
 #feedback.good { color: #8df07a; font-weight: bold; }
 #feedback.bad { color: #ff9a8a; font-weight: bold; }
@@ -92,7 +99,8 @@ h1 { font-size: 44px; margin: 18px 0 4px; color: #ffb62e; letter-spacing: 3px; t
   border: 1px solid #7a4d1c; border-radius: 4px; padding: 0 4px;
 }
 .tile.used { opacity: .3; cursor: default; transform: none; }
-.tile.shake { animation: shake .45s; border-color: #ff5a3c; background: linear-gradient(180deg, #8a2f1c, #5c1d10); }
+.tile.wrong { border-color: #ff5a3c; background: linear-gradient(180deg, #8a2f1c, #5c1d10); }
+.tile.shake { animation: shake .45s; }
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   20% { transform: translateX(-9px); }
